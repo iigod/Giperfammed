@@ -55,6 +55,17 @@
     }
     [data-theme="dark"] .error { background: #3a1616; color: #ffb3b3; }
 
+    footer {
+      border-top: 1px solid var(--pico-muted-border-color);
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      font-size: .82rem;
+      color: var(--pico-muted-color);
+      line-height: 1.5;
+      text-align: center;
+    }
+    footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
     @media (max-width: 640px) {
       .topbar .container { flex-direction: column; gap: .5rem; }
       h1 { font-size: 1.5rem; }
@@ -89,12 +100,19 @@
     <div id="loading" class="lead">Загрузка данных…</div>
     <div id="error" class="error" hidden></div>
     <div id="charts" class="charts"></div>
+
+    <footer>
+      <i class="bi bi-journal-bookmark"></i>
+      Клинические рекомендации, использованные в проекте, основаны на приказе
+      Министерства здравоохранения Республики Беларусь от 15.02.2007 № 90
+      «Об утверждении клинических протоколов оказания скорой медицинской помощи детскому населению».
+      <a href="http://minzdrav.gov.by/upload/dadvfiles/приказ%2090.pdf" target="_blank" rel="noopener">Официальный текст на сайте Минздрава</a>.
+    </footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
-    /* ★ CSV-ссылка уже вставлена ★ */
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR01X9EiBi-u1KmtTQ9ExPqiGLjDCoaok6aB1_9j4hJ6ENX8LnIv2yTqhBTe6IVWD2UNZeSSwJewYd0/pub?gid=487976169&single=true&output=csv';
 
     const PALETTE = [
