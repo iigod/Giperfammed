@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Лихорадка у детей — исследовательский проект</title>
   <meta name="description" content="Информационный проект об осведомлённости родителей о лихорадке у детей. Анонимный опрос, советы и калькулятор дозы." />
 
@@ -11,6 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Anti-clickjacking: если страница открыта во фрейме — вырываемся наружу */
+    (function () {
+      try {
+        if (window.top !== window.self) {
+          window.top.location = window.self.location;
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+      }
+    })();
+  </script>
 
   <style>
     :root {
@@ -447,7 +462,7 @@
         Министерства здравоохранения Республики Беларусь от 17 августа 2023 г. № 118
         «Об утверждении клинического протокола», которым утверждён клинический протокол
         «Оказание экстренной и неотложной медицинской помощи пациентам детского возраста».
-        <a href="https://goicb.by/wp-content/uploads/2015/09/%E2%84%961.6.-Postanovlenie_17.08.2023.pdf" target="_blank" rel="noopener">Открыть документ</a>.
+        <a href="https://goicb.by/wp-content/uploads/2015/09/%E2%84%961.6.-Postanovlenie_17.08.2023.pdf" target="_blank" rel="noopener noreferrer">Открыть документ</a>.
       </p>
     </section>
 
@@ -510,7 +525,7 @@
         <a class="survey-btn"
            href="https://docs.google.com/forms/d/e/1FAIpQLSfgFipWarHwzJ7qEwItKAtxadMubvxHWtYIIrHRQw6PkTmghg/viewform"
            target="_blank"
-           rel="noopener">
+           rel="noopener noreferrer">
           <i class="bi bi-box-arrow-up-right"></i>
           Открыть опрос
         </a>
@@ -528,7 +543,7 @@
   <footer>
     <div class="container">
       <p>
-        Учебный исследовательский проект · <a href="https://slonimsmc.by" target="_blank" rel="noopener">УО СГМК</a><br>
+        Учебный исследовательский проект · <a href="https://slonimsmc.by" target="_blank" rel="noopener noreferrer">УО СГМК</a><br>
         Научный руководитель: Закудовская Елена Аркадиевна<br>
         <small>Материал носит информационный характер и не заменяет консультацию врача.</small>
       </p>
@@ -538,7 +553,7 @@
         Республики Беларусь от 17 августа 2023 г. № 118 «Об утверждении клинического
         протокола», которым утверждён клинический протокол «Оказание экстренной и
         неотложной медицинской помощи пациентам детского возраста».
-        <a href="https://goicb.by/wp-content/uploads/2015/09/%E2%84%961.6.-Postanovlenie_17.08.2023.pdf" target="_blank" rel="noopener">Официальный документ</a>.
+        <a href="https://goicb.by/wp-content/uploads/2015/09/%E2%84%961.6.-Postanovlenie_17.08.2023.pdf" target="_blank" rel="noopener noreferrer">Официальный документ</a>.
       </p>
     </div>
   </footer>
