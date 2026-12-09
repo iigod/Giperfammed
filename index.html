@@ -24,7 +24,6 @@
     html { scroll-behavior: smooth; }
     body { overflow-x: hidden; }
 
-    /* ШАПКА — не прилипает */
     .topbar {
       position: relative;
       z-index: 10;
@@ -53,7 +52,6 @@
     }
     .nav-links a:hover { color: var(--brand); }
 
-    /* Кнопка темы — синяя */
     .theme-btn {
       background: transparent;
       border: 1.5px solid var(--brand);
@@ -67,7 +65,6 @@
     .theme-btn:hover { background: var(--brand); }
     .theme-btn:hover i { color: #fff; }
 
-    /* HERO */
     .hero {
       padding: 4rem 0 2.5rem; text-align: center;
       background: radial-gradient(60% 80% at 50% 0%, var(--brand-soft) 0%, transparent 70%);
@@ -83,7 +80,6 @@
     }
     .hero-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
 
-    /* СЕКЦИИ */
     section { padding: 3rem 0; }
     .section-title {
       display: flex; align-items: center; gap: .6rem;
@@ -93,7 +89,6 @@
     .section-title i { color: var(--brand); }
     .section-sub { color: var(--pico-muted-color); margin-bottom: 2rem; }
 
-    /* КАРТОЧКИ */
     .info-grid {
       display: grid; gap: 1rem;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -114,7 +109,6 @@
     .info-card h3 { font-size: 1.05rem; margin-bottom: .4rem; font-weight: 700; }
     .info-card p { font-size: .93rem; color: var(--pico-muted-color); margin: 0; }
 
-    /* АККОРДЕОН */
     .advice details {
       border: 1px solid var(--pico-muted-border-color);
       border-radius: 12px; padding: 1rem 1.2rem;
@@ -138,7 +132,6 @@
     .flags h4 { color: var(--danger); margin-bottom: .5rem; font-size: 1rem; }
     .flags ul { margin: 0; padding-left: 1.2rem; font-size: .93rem; }
 
-    /* КАЛЬКУЛЯТОР */
     .calc-box {
       background: var(--pico-card-background-color);
       border: 1px solid var(--pico-muted-border-color);
@@ -157,7 +150,6 @@
       color: var(--pico-muted-color); display: flex; gap: .4rem; align-items: flex-start;
     }
 
-    /* ОПРОС */
     .survey-box {
       border: 1px solid var(--pico-muted-border-color);
       border-radius: 16px;
@@ -215,7 +207,6 @@
     .counter i { color: var(--brand); font-size: 1.3rem; }
     .counter strong { color: var(--brand); font-size: 1.15rem; }
 
-    /* ПОДВАЛ */
     footer {
       border-top: 1px solid var(--pico-muted-border-color);
       padding: 2rem 0; margin-top: 2rem;
@@ -223,8 +214,24 @@
       text-align: center;
     }
     footer a { color: var(--brand); }
+    footer .sources {
+      margin-top: .8rem;
+      font-size: .82rem;
+      line-height: 1.5;
+      opacity: .85;
+    }
+    footer .sources a { text-decoration: underline; text-underline-offset: 2px; }
 
-    /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+    .advice .source-note {
+      margin-top: 1rem;
+      font-size: .82rem;
+      color: var(--pico-muted-color);
+      border-top: 1px dashed var(--pico-muted-border-color);
+      padding-top: .8rem;
+      line-height: 1.45;
+    }
+    .advice .source-note a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
     @media (max-width: 768px) {
       .container { padding-left: .9rem; padding-right: .9rem; }
       section { padding: 2rem 0; }
@@ -283,7 +290,6 @@
 </head>
 <body>
 
-  <!-- ШАПКА -->
   <header class="topbar">
     <div class="container">
       <a href="#" class="brand">
@@ -309,14 +315,12 @@
 
   <main class="container">
 
-    <!-- HERO -->
     <section class="hero">
       <h1>Помогите нам понять,<br>что родители знают о лихорадке</h1>
       <p class="lead">
-тесь        Мы проводим учебное исследование, чтобы оцени кть осведомлённость вра родителей
-        о правилахчу снижения температуры у детей и о ситуациях.
-, когда нужно
-        обращаться за медицин       ской помощью. Опрос анонимный, займёт 3–5 минут.
+        Мы проводим учебное исследование, чтобы оценить осведомлённость родителей
+        о правилах снижения температуры у детей и о ситуациях, когда нужно
+        обращаться за медицинской помощью. Опрос анонимный, займёт 3–5 минут.
       </p>
       <div class="hero-actions">
         <a href="#survey" role="button">
@@ -328,7 +332,6 @@
       </div>
     </section>
 
-    <!-- ИНФОРМАЦИЯ -->
     <section id="info">
       <div class="section-title">
         <i class="bi bi-info-circle"></i>
@@ -367,7 +370,6 @@
       </div>
     </section>
 
-    <!-- СОВЕТЫ -->
     <section id="advice" class="advice">
       <div class="section-title">
         <i class="bi bi-lightbulb"></i>
@@ -438,9 +440,16 @@
           </ul>
         </div>
       </details>
+
+      <p class="source-note">
+        <i class="bi bi-journal-text"></i>
+        Клинические рекомендации приведены на основании приказа Министерства здравоохранения
+        Республики Беларусь от 15.02.2007 № 90 «Об утверждении клинических протоколов оказания
+        скорой медицинской помощи детскому населению».
+        <a href="http://minzdrav.gov.by/upload/dadvfiles/приказ%2090.pdf" target="_blank" rel="noopener">Открыть приказ на сайте Минздрава</a>.
+      </p>
     </section>
 
-    <!-- КАЛЬКУЛЯТОР -->
     <section id="calc">
       <div class="section-title">
         <i class="bi bi-calculator"></i>
@@ -471,11 +480,11 @@
 
         <p class="calc-note">
           <i class="bi bi-exclamation-triangle"></i>
-          Не превышайте суточную дозу. При сомнениях — обрати </p>
+          Не превышайте суточную дозу. При сомнениях — обратитесь к врачу.
+        </p>
       </div>
     </section>
 
-    <!-- ОПРОС -->
     <section id="survey">
       <div class="section-title">
         <i class="bi bi-clipboard-check"></i>
@@ -515,7 +524,6 @@
 
   </main>
 
-  <!-- ПОДВАЛ -->
   <footer>
     <div class="container">
       <p>
@@ -523,14 +531,19 @@
         Научный руководитель: Закудовская Елена Аркадиевна<br>
         <small>Материал носит информационный характер и не заменяет консультацию врача.</small>
       </p>
+      <p class="sources">
+        <i class="bi bi-journal-bookmark"></i>
+        Источник клинических рекомендаций:
+        приказ Министерства здравоохранения Республики Беларусь от 15.02.2007 № 90
+        «Об утверждении клинических протоколов оказания скорой медицинской помощи детскому населению».
+        <a href="http://minzdrav.gov.by/upload/dadvfiles/приказ%2090.pdf" target="_blank" rel="noopener">Официальный текст на сайте Минздрава</a>.
+      </p>
     </div>
   </footer>
 
   <script>
-    /* ★ CSV-ссылка уже вставлена ★ */
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR01X9EiBi-u1KmtTQ9ExPqiGLjDCoaok6aB1_9j4hJ6ENX8LnIv2yTqhBTe6IVWD2UNZeSSwJewYd0/pub?gid=487976169&single=true&output=csv';
 
-    /* --- Переключение темы --- */
     const html = document.documentElement;
     const btn = document.getElementById('themeToggle');
     const icon = document.getElementById('themeIcon');
@@ -550,7 +563,6 @@
       icon.className = dark ? 'bi bi-sun' : 'bi bi-moon-stars';
     }
 
-    /* --- Калькулятор дозы --- */
     const wEl = document.getElementById('weight');
     const dEl = document.getElementById('drug');
     const resEl = document.getElementById('calcResult');
@@ -597,7 +609,6 @@
     wEl.addEventListener('input', renderCalc);
     dEl.addEventListener('change', renderCalc);
 
-    /* --- Счётчик прошедших опрос --- */
     fetch(CSV_URL)
       .then(r => r.text())
       .then(csv => {
