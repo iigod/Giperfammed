@@ -108,6 +108,7 @@
       display: flex; flex-wrap: wrap; justify-content: center;
       gap: .5rem; margin-top: 1.6rem;
     }
+    /* Обновленные стили для кликабельных чипов */
     .feature-chip {
       display: inline-flex; align-items: center; gap: .4rem;
       padding: .4rem .85rem;
@@ -116,8 +117,17 @@
       border-radius: 999px;
       font-size: .82rem; font-weight: 500;
       color: var(--pico-muted-color);
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
     }
-    .feature-chip i { color: var(--brand); font-size: .95rem; }
+    .feature-chip i { color: var(--brand); font-size: .95rem; transition: color .15s ease; }
+    .feature-chip:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      transform: translateY(-1px);
+    }
+    .feature-chip:active { transform: scale(.97); }
 
     section { padding: 3rem 0; }
     .section-title {
@@ -548,11 +558,21 @@
           Узнать больше
         </a>
       </div>
+      
+      <!-- ОБНОВЛЕННЫЙ БЛОК С КЛИКАБЕЛЬНЫМИ ЧИПАМИ -->
       <div class="hero-features">
-        <span class="feature-chip"><i class="bi bi-clipboard-check"></i> Анонимный опрос</span>
-        <span class="feature-chip"><i class="bi bi-calculator"></i> Калькулятор дозы</span>
-        <span class="feature-chip"><i class="bi bi-lightbulb"></i> Советы по протоколу</span>
-        <span class="feature-chip"><i class="bi bi-bar-chart"></i> Открытая статистика</span>
+        <a href="#survey" class="feature-chip">
+          <i class="bi bi-clipboard-check"></i> Анонимный опрос
+        </a>
+        <a href="#calc" class="feature-chip">
+          <i class="bi bi-calculator"></i> Калькулятор дозы
+        </a>
+        <a href="#advice" class="feature-chip">
+          <i class="bi bi-lightbulb"></i> Советы по протоколу
+        </a>
+        <a href="stats.html" class="feature-chip">
+          <i class="bi bi-bar-chart"></i> Открытая статистика
+        </a>
       </div>
     </section>
 
@@ -795,7 +815,7 @@
       </div>
       <div class="chat-actions">
         <!-- ЗАМЕНИТЕ EMAIL на ваш адрес электронной почты -->
-        <a class="chat-action" href="mailto:stankevicgleb5@gmail.com">
+        <a class="chat-action" href="mailto:EMAIL">
           <i class="bi bi-envelope"></i>
           <span>Написать на почту</span>
         </a>
