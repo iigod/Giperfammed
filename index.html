@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Лихорадка у детей — исследовательский проект</title>
-  <meta name="description" content="Информационный проект об осведомлённости родителей о лихорадке у детей. Анонимный опрос, советы и калькулятор дозы." />
+  <title>MetaTherm — исследование о лихорадке у детей</title>
+  <meta name="description" content="MetaTherm — учебный проект об осведомлённости родителей о лихорадке у детей. Анонимный опрос, советы по клиническим протоколам МЗ РБ, калькулятор дозы и открытая статистика." />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
@@ -15,7 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
-    /* Anti-clickjacking: если страница открыта во фрейме — вырываемся наружу */
     (function () {
       try {
         if (window.top !== window.self) {
@@ -52,10 +51,20 @@
     }
     .brand {
       display: flex; align-items: center; gap: .5rem;
-      font-weight: 800; font-size: 1.05rem; color: var(--pico-color);
       text-decoration: none;
+      line-height: 1.15;
     }
-    .brand i { color: var(--brand); font-size: 1.35rem; }
+    .brand i { color: var(--brand); font-size: 1.5rem; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name {
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--pico-color); letter-spacing: -.01em;
+    }
+    .brand-tag {
+      font-size: .7rem; font-weight: 500;
+      color: var(--pico-muted-color); letter-spacing: .01em;
+    }
+
     .nav-links {
       display: flex; align-items: center; gap: 1.1rem;
       list-style: none; margin: 0; padding: 0;
@@ -94,6 +103,21 @@
       color: var(--pico-muted-color); font-size: 1.05rem;
     }
     .hero-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+
+    .hero-features {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .5rem; margin-top: 1.6rem;
+    }
+    .feature-chip {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem .85rem;
+      background: var(--pico-card-background-color);
+      border: 1px solid var(--pico-muted-border-color);
+      border-radius: 999px;
+      font-size: .82rem; font-weight: 500;
+      color: var(--pico-muted-color);
+    }
+    .feature-chip i { color: var(--brand); font-size: .95rem; }
 
     section { padding: 3rem 0; }
     .section-title {
@@ -247,6 +271,179 @@
     }
     .advice .source-note a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 
+    /* ============ ЧАТ ДОВЕРИЯ ============ */
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem 1.1rem .55rem .55rem;
+      border-radius: 999px;
+      background: var(--pico-card-background-color);
+      border: 1.5px solid var(--brand);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: .88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(13, 110, 253, .16);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    }
+    .chat-fab i {
+      font-size: 1.05rem;
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      transition: background .18s ease, color .18s ease;
+    }
+    .chat-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(13, 110, 253, .26);
+    }
+    .chat-fab[aria-expanded="true"] {
+      background: var(--brand);
+      color: #fff;
+    }
+    .chat-fab[aria-expanded="true"] i {
+      background: #fff;
+      color: var(--brand);
+    }
+
+    .chat-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 90px;
+      z-index: 59;
+      width: 360px;
+      max-width: calc(100vw - 44px);
+      max-height: calc(100vh - 120px);
+      background: var(--pico-card-background-color);
+      border: 1px solid var(--pico-muted-border-color);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-origin: bottom right;
+      opacity: 0;
+      transform: scale(.94) translateY(10px);
+      visibility: hidden;
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    }
+    .chat-panel.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      visibility: visible;
+    }
+    .chat-head {
+      padding: 1rem 1.1rem;
+      background: linear-gradient(135deg, #0d6efd, #4f9dff);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .chat-head-info {
+      display: flex; align-items: center; gap: .75rem;
+      min-width: 0;
+    }
+    .chat-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .chat-head-info strong {
+      display: block; color: #fff; font-weight: 700;
+      font-size: .98rem; line-height: 1.2;
+    }
+    .chat-head-info small {
+      display: block; color: rgba(255,255,255,.85);
+      font-size: .78rem; line-height: 1.2; margin-top: .15rem;
+    }
+    .chat-close {
+      background: transparent; border: none; color: #fff;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; flex-shrink: 0;
+      transition: background .15s;
+    }
+    .chat-close:hover { background: rgba(255,255,255,.2); }
+    .chat-close i { color: #fff; font-size: .9rem; }
+
+    .chat-body {
+      padding: 1rem 1.1rem 1.1rem;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: .85rem;
+    }
+    .chat-msg p {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.5;
+      color: var(--pico-color);
+      background: var(--brand-soft);
+      padding: .8rem .95rem;
+      border-radius: 12px;
+      border-top-left-radius: 4px;
+    }
+    .chat-msg strong { color: var(--brand); }
+
+    .chat-actions {
+      display: flex; flex-direction: column; gap: .45rem;
+    }
+    .chat-action {
+      display: flex; align-items: center; gap: .7rem;
+      padding: .6rem .8rem;
+      border-radius: 10px;
+      border: 1px solid var(--pico-muted-border-color);
+      background: transparent;
+      color: var(--pico-color);
+      font-size: .9rem; font-weight: 500;
+      text-decoration: none;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .chat-action:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .chat-action i {
+      color: var(--brand); font-size: 1rem;
+      width: 18px; text-align: center;
+    }
+    .chat-disclaimer {
+      font-size: .78rem;
+      color: var(--pico-muted-color);
+      display: flex; gap: .5rem; align-items: flex-start;
+      padding-top: .4rem;
+      border-top: 1px dashed var(--pico-muted-border-color);
+      line-height: 1.45;
+    }
+    .chat-disclaimer i {
+      color: var(--brand); flex-shrink: 0; margin-top: .1rem;
+    }
+
+    @media (max-width: 480px) {
+      .chat-fab {
+        right: 14px; bottom: 14px;
+        padding: .45rem .85rem .45rem .45rem;
+        font-size: .8rem;
+      }
+      .chat-fab i { width: 28px; height: 28px; font-size: .95rem; }
+      .chat-panel {
+        right: 14px; left: 14px;
+        bottom: 74px;
+        width: auto; max-width: none;
+      }
+    }
+
     @media (max-width: 768px) {
       .container { padding-left: .9rem; padding-right: .9rem; }
       section { padding: 2rem 0; }
@@ -256,7 +453,8 @@
         gap: .5rem; padding-top: .5rem; padding-bottom: .55rem;
       }
       .brand { justify-content: center; }
-      .brand span { font-size: 1rem; }
+      .brand-name { font-size: 1rem; }
+      .brand-tag { font-size: .65rem; }
 
       .nav-links {
         justify-content: center; flex-wrap: wrap;
@@ -270,6 +468,8 @@
       .hero { padding: 2rem 0 1.5rem; }
       .hero-actions { flex-direction: column; align-items: stretch; gap: .6rem; }
       .hero-actions a { width: 100%; text-align: center; justify-content: center; }
+      .hero-features { gap: .4rem; margin-top: 1.2rem; }
+      .feature-chip { font-size: .76rem; padding: .32rem .7rem; }
 
       .info-grid { grid-template-columns: 1fr; }
       .advice details { padding: .9rem 1rem; }
@@ -293,8 +493,8 @@
     }
 
     @media (max-width: 400px) {
-      .brand span { font-size: .95rem; }
-      .brand i { font-size: 1.15rem; }
+      .brand-name { font-size: .95rem; }
+      .brand i { font-size: 1.25rem; }
       .nav-links a { font-size: .78rem; padding: .28rem .45rem; }
       .nav-links a[role="button"] { font-size: .76rem; padding: .35rem .65rem; }
       .hero h1 { font-size: 1.4rem; }
@@ -309,7 +509,10 @@
     <div class="container">
       <a href="#" class="brand">
         <i class="bi bi-thermometer-half"></i>
-        <span>Лихорадка у детей</span>
+        <span class="brand-text">
+          <span class="brand-name">MetaTherm</span>
+          <span class="brand-tag">о лихорадке у детей</span>
+        </span>
       </a>
       <nav>
         <ul class="nav-links">
@@ -344,6 +547,12 @@
         <a href="#info" role="button" class="secondary outline">
           Узнать больше
         </a>
+      </div>
+      <div class="hero-features">
+        <span class="feature-chip"><i class="bi bi-clipboard-check"></i> Анонимный опрос</span>
+        <span class="feature-chip"><i class="bi bi-calculator"></i> Калькулятор дозы</span>
+        <span class="feature-chip"><i class="bi bi-lightbulb"></i> Советы по протоколу</span>
+        <span class="feature-chip"><i class="bi bi-bar-chart"></i> Открытая статистика</span>
       </div>
     </section>
 
@@ -543,7 +752,7 @@
   <footer>
     <div class="container">
       <p>
-        Учебный исследовательский проект · <a href="https://slonimsmc.by" target="_blank" rel="noopener noreferrer">УО СГМК</a><br>
+        Учебный исследовательский проект «MetaTherm» · <a href="https://slonimsmc.by" target="_blank" rel="noopener noreferrer">УО СГМК</a><br>
         Научный руководитель: Закудовская Елена Аркадиевна<br>
         <small>Материал носит информационный характер и не заменяет консультацию врача.</small>
       </p>
@@ -557,6 +766,54 @@
       </p>
     </div>
   </footer>
+
+  <button class="chat-fab" id="chatToggle" aria-label="Открыть чат доверия" aria-expanded="false" aria-controls="chatPanel">
+    <i class="bi bi-chat-dots"></i>
+    <span>Чат доверия</span>
+  </button>
+
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" aria-hidden="true">
+    <div class="chat-head">
+      <div class="chat-head-info">
+        <div class="chat-avatar"><i class="bi bi-heart-pulse"></i></div>
+        <div>
+          <strong id="chatTitle">Чат доверия</strong>
+          <small>Проект MetaTherm</small>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Закрыть чат">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-msg">
+        <p>
+          Здравствуйте! Мы — авторы проекта <strong>MetaTherm</strong>.
+          Если остались вопросы о лихорадке у детей или о самом исследовании —
+          напишите нам на почту.
+        </p>
+      </div>
+      <div class="chat-actions">
+        <!-- ЗАМЕНИТЕ EMAIL на ваш адрес электронной почты -->
+        <a class="chat-action" href="mailto:stankevicgleb5@gmail.com">
+          <i class="bi bi-envelope"></i>
+          <span>Написать на почту</span>
+        </a>
+        <a class="chat-action" href="#advice" data-chat-close>
+          <i class="bi bi-lightbulb"></i>
+          <span>Советы родителям</span>
+        </a>
+        <a class="chat-action" href="#survey" data-chat-close>
+          <i class="bi bi-clipboard-check"></i>
+          <span>Пройти опрос</span>
+        </a>
+      </div>
+      <div class="chat-disclaimer">
+        <i class="bi bi-shield-check"></i>
+        <span>Чат не заменяет консультацию врача. При тревожных симптомах — вызывайте скорую.</span>
+      </div>
+    </div>
+  </div>
 
   <script>
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR01X9EiBi-u1KmtTQ9ExPqiGLjDCoaok6aB1_9j4hJ6ENX8LnIv2yTqhBTe6IVWD2UNZeSSwJewYd0/pub?gid=487976169&single=true&output=csv';
@@ -636,6 +893,30 @@
       .catch(() => {
         document.getElementById('counterNumber').textContent = '—';
       });
+
+    /* --- Чат доверия --- */
+    const chatBtn = document.getElementById('chatToggle');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatClose = document.getElementById('chatClose');
+
+    function setChat(open) {
+      chatPanel.classList.toggle('open', open);
+      chatPanel.setAttribute('aria-hidden', String(!open));
+      chatBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    chatBtn.addEventListener('click', () => {
+      setChat(!chatPanel.classList.contains('open'));
+    });
+    chatClose.addEventListener('click', () => setChat(false));
+
+    chatPanel.querySelectorAll('[data-chat-close]').forEach(a => {
+      a.addEventListener('click', () => setChat(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && chatPanel.classList.contains('open')) setChat(false);
+    });
   </script>
 
 </body>
